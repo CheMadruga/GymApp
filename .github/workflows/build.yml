@@ -29,21 +29,10 @@ jobs:
           cd app
           cordova platform add android@12.0.1
 
-      - name: Forçar Gradle 8.9 (compatível com Cordova)
+      - name: Forçar Gradle 8.9 e compilar
         run: |
           cd app
-          mkdir -p platforms/android/gradle/wrapper
-          cat > platforms/android/gradle/wrapper/gradle-wrapper.properties << 'EOF'
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-all.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          EOF
-
-      - name: Compilar APK
-        run: |
-          cd app
+          sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-all.zip|' platforms/android/gradle/wrapper/gradle-wrapper.properties
           cordova build android
 
       - name: Disponibilizar APK
